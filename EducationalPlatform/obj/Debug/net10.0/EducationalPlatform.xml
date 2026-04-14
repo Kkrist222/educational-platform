@@ -1,0 +1,320 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EducationalPlatform</name>
+    </assembly>
+    <members>
+        <member name="T:EducationalPlatform.Enums.NotificationType">
+            <summary>
+            Перечисление типов уведомлений об изменениях в расписании.
+            Используется для классификации событий, на которые подписаны студенты.
+            </summary>
+        </member>
+        <member name="F:EducationalPlatform.Enums.NotificationType.TimeChanged">
+            <summary>
+            Изменение времени проведения занятия
+            </summary>
+        </member>
+        <member name="F:EducationalPlatform.Enums.NotificationType.RoomChanged">
+            <summary>
+            Изменение аудитории
+            </summary>
+        </member>
+        <member name="F:EducationalPlatform.Enums.NotificationType.Cancelled">
+            <summary>
+            Отмена занятия
+            </summary>
+        </member>
+        <member name="F:EducationalPlatform.Enums.NotificationType.Added">
+            <summary>
+            Добавление нового занятия
+            </summary>
+        </member>
+        <member name="F:EducationalPlatform.Enums.NotificationType.TeacherChanged">
+            <summary>
+            Изменение преподавателя
+            </summary>
+        </member>
+        <member name="T:EducationalPlatform.Interfaces.IObserver">
+            <summary>
+            Интерфейс наблюдателя (Observer) для паттерна Observer.
+            Определяет методы для получения уведомлений об изменениях в расписании.
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Interfaces.IObserver.Update(System.String)">
+            <summary>
+            Метод обновления, вызываемый субъектом при изменении расписания.
+            </summary>
+            <param name="message">Текст уведомления об изменении</param>
+        </member>
+        <member name="M:EducationalPlatform.Interfaces.IObserver.GetName">
+            <summary>
+            Получает имя наблюдателя (студента).
+            </summary>
+            <returns>Имя студента</returns>
+        </member>
+        <member name="T:EducationalPlatform.Interfaces.ISubject">
+            <summary>
+            Интерфейс субъекта (Subject) для паттерна Observer.
+            Определяет методы для управления наблюдателями.
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Interfaces.ISubject.Attach(EducationalPlatform.Interfaces.IObserver)">
+            <summary>
+            Добавляет наблюдателя в список подписчиков.
+            </summary>
+            <param name="observer">Наблюдатель для добавления</param>
+        </member>
+        <member name="M:EducationalPlatform.Interfaces.ISubject.Detach(EducationalPlatform.Interfaces.IObserver)">
+            <summary>
+            Удаляет наблюдателя из списка подписчиков.
+            </summary>
+            <param name="observer">Наблюдатель для удаления</param>
+        </member>
+        <member name="M:EducationalPlatform.Interfaces.ISubject.Notify(System.String)">
+            <summary>
+            Уведомляет всех подписчиков об изменении расписания.
+            </summary>
+            <param name="message">Сообщение для отправки всем наблюдателям</param>
+        </member>
+        <member name="T:EducationalPlatform.Models.Lesson">
+            <summary>
+            Класс учебного занятия.
+            Содержит информацию о предмете, времени, месте и преподавателе.
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Lesson.Id">
+            <summary>
+            Уникальный идентификатор занятия
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Lesson.SubjectName">
+            <summary>
+            Название учебного предмета
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Lesson.StartTime">
+            <summary>
+            Дата и время начала занятия
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Lesson.EndTime">
+            <summary>
+            Дата и время окончания занятия
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Lesson.Room">
+            <summary>
+            Номер аудитории
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Lesson.Teacher">
+            <summary>
+            ФИО преподавателя
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Models.Lesson.#ctor(System.Int32,System.String,System.DateTime,System.DateTime,System.String,System.String)">
+            <summary>
+            Конструктор класса Lesson.
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Models.Lesson.Clone">
+            <summary>
+            Создаёт копию занятия.
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Models.Lesson.ToString">
+            <summary>
+            Возвращает строковое представление занятия.
+            </summary>
+        </member>
+        <member name="T:EducationalPlatform.Models.Schedule">
+            <summary>
+            Класс расписания занятий, реализующий интерфейс субъекта ISubject.
+            Уведомляет студентов об изменениях в расписании (паттерн Observer).
+            </summary>
+        </member>
+        <member name="F:EducationalPlatform.Models.Schedule._observers">
+            <summary>
+            Список наблюдателей (студентов)
+            </summary>
+        </member>
+        <member name="F:EducationalPlatform.Models.Schedule._lessons">
+            <summary>
+            Список занятий в расписании
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.#ctor">
+            <summary>
+            Конструктор класса Schedule.
+            Инициализирует пустые списки наблюдателей и занятий.
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.Attach(EducationalPlatform.Interfaces.IObserver)">
+            <summary>
+            Добавляет наблюдателя (студента) в список рассылки.
+            </summary>
+            <param name="observer">Наблюдатель для добавления</param>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.Detach(EducationalPlatform.Interfaces.IObserver)">
+            <summary>
+            Удаляет наблюдателя из списка рассылки.
+            </summary>
+            <param name="observer">Наблюдатель для удаления</param>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.Notify(System.String)">
+            <summary>
+            Уведомляет всех подписчиков об изменении.
+            </summary>
+            <param name="message">Сообщение для отправки</param>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.AddLesson(EducationalPlatform.Models.Lesson)">
+            <summary>
+            Добавляет новое занятие в расписание и уведомляет студентов.
+            </summary>
+            <param name="lesson">Занятие для добавления</param>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.ChangeLessonTime(System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            Изменяет время занятия и уведомляет студентов.
+            </summary>
+            <param name="lessonId">ID занятия</param>
+            <param name="newStartTime">Новое время начала</param>
+            <param name="newEndTime">Новое время окончания</param>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.ChangeRoom(System.Int32,System.String)">
+            <summary>
+            Изменяет аудиторию занятия и уведомляет студентов.
+            </summary>
+            <param name="lessonId">ID занятия</param>
+            <param name="newRoom">Новая аудитория</param>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.CancelLesson(System.Int32)">
+            <summary>
+            Отменяет занятие и уведомляет студентов.
+            </summary>
+            <param name="lessonId">ID занятия для отмены</param>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.GetLessons">
+            <summary>
+            Получает список всех занятий.
+            </summary>
+            <returns>Список занятий</returns>
+        </member>
+        <member name="M:EducationalPlatform.Models.Schedule.GetObserverCount">
+            <summary>
+            Получает количество подписчиков.
+            </summary>
+            <returns>Количество наблюдателей</returns>
+        </member>
+        <member name="T:EducationalPlatform.Models.Student">
+            <summary>
+            Класс студента, реализующий интерфейс наблюдателя IObserver.
+            Студенты получают уведомления об изменениях в расписании.
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Student.Id">
+            <summary>
+            Уникальный идентификатор студента
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Student.Name">
+            <summary>
+            Имя студента
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Student.Email">
+            <summary>
+            Email адрес студента
+            </summary>
+        </member>
+        <member name="P:EducationalPlatform.Models.Student.PhoneNumber">
+            <summary>
+            Номер телефона студента
+            </summary>
+        </member>
+        <member name="F:EducationalPlatform.Models.Student._receivedNotifications">
+            <summary>
+            Список полученных уведомлений
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Models.Student.#ctor(System.Int32,System.String,System.String,System.String)">
+            <summary>
+            Конструктор класса Student.
+            </summary>
+            <param name="id">Уникальный идентификатор студента</param>
+            <param name="name">Имя студента</param>
+            <param name="email">Email адрес</param>
+            <param name="phoneNumber">Номер телефона</param>
+        </member>
+        <member name="M:EducationalPlatform.Models.Student.Update(System.String)">
+            <summary>
+            Метод получения уведомления от расписания.
+            Добавляет сообщение в историю и выводит в консоль.
+            </summary>
+            <param name="message">Текст уведомления</param>
+        </member>
+        <member name="M:EducationalPlatform.Models.Student.GetName">
+            <summary>
+            Получает имя студента.
+            </summary>
+            <returns>Имя студента</returns>
+        </member>
+        <member name="M:EducationalPlatform.Models.Student.GetNotificationHistory">
+            <summary>
+            Получает историю всех полученных уведомлений.
+            </summary>
+            <returns>Список уведомлений</returns>
+        </member>
+        <member name="M:EducationalPlatform.Models.Student.ClearNotifications">
+            <summary>
+            Очищает историю уведомлений.
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Models.Student.ToString">
+            <summary>
+            Возвращает строковое представление студента.
+            </summary>
+            <returns>Информация о студенте</returns>
+        </member>
+        <member name="T:EducationalPlatform.Notifications.EmailNotification">
+            <summary>
+            Класс для эмуляции отправки email-уведомлений.
+            Реализует стратегию оповещения через электронную почту.
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Notifications.EmailNotification.Send(System.String,System.String,System.String)">
+            <summary>
+            Отправляет email-уведомление студенту.
+            </summary>
+            <param name="email">Email адрес получателя</param>
+            <param name="subject">Тема письма</param>
+            <param name="message">Текст сообщения</param>
+        </member>
+        <member name="T:EducationalPlatform.Notifications.PushNotification">
+            <summary>
+            Класс для эмуляции отправки Push-уведомлений.
+            Реализует стратегию оповещения через мобильное приложение.
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Notifications.PushNotification.Send(System.String,System.String)">
+            <summary>
+            Отправляет Push-уведомление на устройство студента.
+            </summary>
+            <param name="deviceId">Уникальный идентификатор устройства</param>
+            <param name="message">Текст уведомления</param>
+        </member>
+        <member name="T:EducationalPlatform.Program">
+            <summary>
+            Точка входа в приложение.
+            Демонстрирует работу паттерна Observer для системы уведомлений расписания.
+            </summary>
+        </member>
+        <member name="M:EducationalPlatform.Program.Main(System.String[])">
+            <summary>
+            Основной метод программы.
+            </summary>
+            <param name="args">Аргументы командной строки</param>
+        </member>
+    </members>
+</doc>

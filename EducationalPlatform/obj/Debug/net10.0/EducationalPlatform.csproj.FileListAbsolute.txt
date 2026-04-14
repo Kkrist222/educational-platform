@@ -1,0 +1,17 @@
+/workspaces/educational-platform/EducationalPlatform/bin/Debug/net10.0/EducationalPlatform
+/workspaces/educational-platform/EducationalPlatform/bin/Debug/net10.0/EducationalPlatform.deps.json
+/workspaces/educational-platform/EducationalPlatform/bin/Debug/net10.0/EducationalPlatform.runtimeconfig.json
+/workspaces/educational-platform/EducationalPlatform/bin/Debug/net10.0/EducationalPlatform.dll
+/workspaces/educational-platform/EducationalPlatform/bin/Debug/net10.0/EducationalPlatform.pdb
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/EducationalPlatform.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/EducationalPlatform.AssemblyInfoInputs.cache
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/EducationalPlatform.AssemblyInfo.cs
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/EducationalPlatform.csproj.CoreCompileInputs.cache
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/EducationalPlatform.sourcelink.json
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/EducationalPlatform.dll
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/refint/EducationalPlatform.dll
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/EducationalPlatform.pdb
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/EducationalPlatform.genruntimeconfig.cache
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/ref/EducationalPlatform.dll
+/workspaces/educational-platform/EducationalPlatform/bin/Debug/net10.0/EducationalPlatform.xml
+/workspaces/educational-platform/EducationalPlatform/obj/Debug/net10.0/EducationalPlatform.xml
